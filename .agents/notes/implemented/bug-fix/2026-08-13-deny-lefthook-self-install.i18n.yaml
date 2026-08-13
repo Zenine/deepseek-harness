@@ -1,0 +1,6 @@
+# Bilingual-pair consistency record (docs/i18n/README.md): the git blob hash of each
+# side as of the last confirmed-consistent state. Both languages carry equal authority;
+# after editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/bug-fix/2026-08-13-deny-lefthook-self-install.md
+2026-08-13-deny-lefthook-self-install.md: a96bf11f5b34e9e3a7f346fc052e805d5c0ec207
+2026-08-13-deny-lefthook-self-install.zh.md: d90de397de42d0c48065bf17e2b96a66e9568502
