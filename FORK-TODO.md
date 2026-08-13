@@ -37,6 +37,14 @@
 
 其中唯一有独立价值的观察：`AGENTS.md` 恰好卡在 `verify-doc-budgets` 的 1900 词上限，而文档规范在文件超出目标值时冻结上限，因此该文件在机制上无法被更新——18 个包分组的漂移由此无人能修。这是自伤型设计，维护者未必察觉，可在合适时机单独提出。
 
+## 使用注意：install 会覆盖全局 git hooks
+
+修复只存在于 `fix/lefthook-postinstall-clobber` 与 `integration`。在 `master` 或任何未含该修复的分支上执行 `pnpm install`，`lefthook` 包自带的 postinstall 仍会执行 `lefthook install -f`，把 `core.hooksPath` 指向的目录改写掉——若该值来自全局配置（husky、公司统一钩子、多 agent 宿主机等常见配置），被覆盖的是使用者自己的全局钩子，原文件被改名为 `<hook>.old`，且影响共用该目录的所有仓库。
+
+日常在本 fork 工作请留在 `integration` 分支。确需在其他分支执行 install 时，用 `CI=true pnpm install`——`lefthook` 的 postinstall 在 `CI` 为真值时提前返回，不会写入任何钩子目录。
+
+注意 `DSH_LEFTHOOK_ALLOW_HOOKS_PATH_OVERRIDE=1`（仓库报错信息推荐的做法）**不能**避免这次覆盖：它只放行仓库自己的守卫脚本，而依赖的 postinstall 早于守卫执行，照跑不误。
+
 ## 下一步方向
 
 静态阅读能发现的问题已接近见底（文档漂移、构建脚本、依赖配置）。当前 Discussions 中有分量的报告均来自真实使用（沙箱边界、流式协议、平台特定崩溃）。若要持续产出，需要实际运行 dsh；或继续核实他人提交的安全报告——后者命中率更高，本轮三条评论即为此类。
