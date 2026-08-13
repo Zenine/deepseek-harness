@@ -39,7 +39,12 @@ peerDependencyRules:
 # (git hooks) genuinely need theirs.
 allowBuilds:
   esbuild: true
-  lefthook: true
+  # Denied: lefthook's own postinstall runs `lefthook install -f` in INIT_CWD,
+  # which rewrites whatever core.hooksPath resolves to — including a user's
+  # global hooks directory — before scripts/install-lefthook.mjs can refuse it.
+  # That script is this repository's only hook installer; it owns the safety
+  # checks and installs the same hooks into a worktree-local directory.
+  lefthook: false
   # Cross-platform boundary for the persistent PTY backend, including ConPTY on Windows.
   node-pty: true
   # Pulled in by @earendil-works/pi-ai (optional LLM API backend). pnpm lists
